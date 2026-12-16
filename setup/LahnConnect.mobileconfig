@@ -22,7 +22,14 @@
 				<key>AuthenticationMethod</key>
 				<string>Password</string>
 				<key>OnDemandEnabled</key>
-				<integer>0</integer>
+				<integer>1</integer>
+				<key>OnDemandRules</key>
+				<array>
+					<dict>
+						<key>Action</key>
+						<string>Connect</string>
+					</dict>
+				</array>
 				<key>RemoteAddress</key>
 				<string>127.0.0.1:51820</string>
 			</dict>

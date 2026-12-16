@@ -85,7 +85,7 @@
     <p>Tap <b>Install</b> (top right) → type your passcode → <b>Install</b> (top right) → <b>Install</b> (bottom) → <b>Done</b>.</p>
     <p>Can't see "Profile Downloaded"? Settings → <b>General</b> → <b>VPN &amp; Device Management</b> → <b>Lahn connection</b>.</p>
     <p class="warn">It will say "Not Verified". That is normal for this file.</p>
-    <p>3. Open the <b>WireGuard</b> app once and switch <b>SideStore</b> on.</p>
+    <p>3. Open the <b>WireGuard</b> app once and switch <b>SideStore</b> on. Leave it on.</p>
     <label class="check"><input type="checkbox"> Done</label>
   </li>
 
@@ -94,6 +94,8 @@
     <h2>Open SideStore and sign in</h2>
     <a class="btn" href="sidestore://">Open SideStore</a>
     <p>Sign in with the <b>same Apple ID</b> you used on the computer.</p>
+    <p class="warn">If it asks you to revoke a certificate, pick the <b>AltStore</b> one only. Never "all".</p>
+    <p>Before tapping <b>Free</b> or <b>Refresh</b>, make sure the WireGuard <b>SideStore</b> switch is on.</p>
     <label class="check"><input type="checkbox"> Done</label>
   </li>
 
@@ -112,7 +114,7 @@
     <p>Free Apple IDs make apps stop after 7 days. These steps renew Lahn every night.</p>
     <p class="path">a) In SideStore: <span>⚙️ Settings</span> → <span>Allow Siri To Refresh Apps…</span> → <span>Add to Siri</span>.</p>
     <a class="btn" href="Lahn-Renew.shortcut">b) Get the "Lahn Renew" shortcut</a>
-    <p>When it asks, pick <b>SideStore</b> both times.</p>
+    <p>The first time you run it, iPhone asks for permission. Tap <b>Always Allow</b> each time; after that it runs by itself.</p>
     <p class="path">c) Open Shortcuts → <span>Automation</span> → <span>+</span> → <span>Time of Day</span> → 4:00 AM, Daily → <span>Run Immediately</span> → Next → pick <b>Lahn Renew</b> → Done.</p>
     <a class="btn secondary" href="shortcuts://">Open Shortcuts</a>
     <p class="warn">Apple does not let apps make this automation for you, so step c is by hand.</p>
@@ -122,7 +124,7 @@
   <li class="step" data-step="end">
     <span class="tag">That's it</span>
     <h2>Open Lahn and enjoy</h2>
-    <p>The connection turns itself on only while renewing, then off again. If Lahn ever won't open, run <b>Lahn Renew</b> in Shortcuts.</p>
+    <p>Keep the <b>SideStore</b> connection in WireGuard switched on. It only talks to the phone itself (your internet doesn't go through it) and Lahn needs it to renew. If Lahn ever won't open, run <b>Lahn Renew</b> in Shortcuts.</p>
     <a class="btn" href="lahn://">Open Lahn</a>
     <label class="check"><input type="checkbox"> Done</label>
   </li>
