@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>PayloadContent</key>
+	<array>
+		<dict>
+			<key>PayloadDisplayName</key>
+			<string>SideStore</string>
+			<key>PayloadIdentifier</key>
+			<string>app.lahn.connect.vpn</string>
+			<key>PayloadType</key>
+			<string>com.apple.vpn.managed</string>
+			<key>PayloadUUID</key>
+			<string>05E5606F-6489-483F-AEB8-743A33F78007</string>
+			<key>PayloadVersion</key>
+			<integer>1</integer>
+			<key>UserDefinedName</key>
+			<string>SideStore</string>
+			<key>VPN</key>
+			<dict>
+				<key>AuthenticationMethod</key>
+				<string>Password</string>
+				<key>OnDemandEnabled</key>
+				<integer>0</integer>
+				<key>RemoteAddress</key>
+				<string>127.0.0.1:51820</string>
+			</dict>
+			<key>VPNSubType</key>
+			<string>com.wireguard.ios</string>
+			<key>VPNType</key>
+			<string>VPN</string>
+			<key>VendorConfig</key>
+			<dict>
+				<key>WgQuickConfig</key>
+				<string>[Interface]
+PrivateKey = AIIeeUDvk3NeAFJ9BWCQvPJize/9WZibMnGJ/0rt5k4=
+Address = 10.7.0.10/24
+
+[Peer]
+PublicKey = kHDoekeYhBvfW9a9UQ+UCmpbG423eejTjcjW+DT+JF0=
+AllowedIPs = 10.7.0.1/32
+Endpoint = 127.0.0.1:51820
+PersistentKeepalive = 25
+</string>
+			</dict>
+		</dict>
+	</array>
+	<key>PayloadDescription</key>
+	<string>Lets SideStore renew Lahn on this phone. Only talks to the phone itself.</string>
+	<key>PayloadDisplayName</key>
+	<string>Lahn connection (SideStore)</string>
+	<key>PayloadIdentifier</key>
+	<string>app.lahn.connect</string>
+	<key>PayloadOrganization</key>
+	<string>Lahn</string>
+	<key>PayloadType</key>
+	<string>Configuration</string>
+	<key>PayloadUUID</key>
+	<string>AED4AF77-66B3-4E0E-A0C8-4FA61AFAD500</string>
+	<key>PayloadVersion</key>
+	<integer>1</integer>
+</dict>
+</plist>

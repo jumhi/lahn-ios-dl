@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Get Lahn on your iPhone</title>
+<style>
+  :root{--bg:#0f0f12;--card:#1a1a20;--ink:#f4f1ea;--muted:#a8a3b3;--accent:#ff7a45;--ok:#3ccf8e;--line:#2c2b33}
+  @media (prefers-color-scheme: light){:root{--bg:#f7f4ee;--card:#fff;--ink:#1b1a1f;--muted:#5f5a68;--line:#e5e0d8}}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.5 -apple-system,BlinkMacSystemFont,system-ui,sans-serif;
+       padding:env(safe-area-inset-top) 16px calc(32px + env(safe-area-inset-bottom))}
+  a{color:var(--accent)}
+  header{padding:28px 4px 8px}
+  h1{font-size:30px;line-height:1.15;margin:0 0 8px}
+  .lead{color:var(--muted);margin:0}
+  .where{display:flex;gap:8px;margin:16px 0 8px;flex-wrap:wrap}
+  .pill{border:1px solid var(--line);border-radius:999px;padding:4px 12px;font-size:14px;color:var(--muted)}
+  ol.steps{list-style:none;margin:0;padding:0;counter-reset:s}
+  .step{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px;margin:14px 0;counter-increment:s;position:relative}
+  .step h2{font-size:21px;margin:4px 0 6px}
+  .tag{display:block;padding-left:44px;min-height:32px;line-height:32px;font-size:13px;font-weight:600;letter-spacing:.03em;text-transform:uppercase;color:var(--muted)}
+  .tag::before{content:counter(s);position:absolute;left:18px;top:18px;width:32px;height:32px;border-radius:50%;
+       background:var(--accent);color:#fff;font-weight:700;display:grid;place-items:center;font-size:17px;letter-spacing:0}
+  .step.done .tag::before{content:"\2713";background:var(--ok)}
+  .step p{margin:6px 0}
+  .btn{display:block;width:100%;text-align:center;text-decoration:none;font:600 19px/1.2 inherit;font-family:inherit;
+       padding:18px 16px;margin:12px 0 4px;border-radius:16px;border:0;background:var(--accent);color:#fff}
+  .btn.secondary{background:transparent;color:var(--ink);border:2px solid var(--line)}
+  .path{font-weight:600}
+  .path span{color:var(--accent)}
+  details{margin-top:10px;color:var(--muted)}
+  summary{cursor:pointer;font-weight:600;color:var(--ink)}
+  .check{display:flex;gap:10px;align-items:center;margin-top:12px;font-size:16px;color:var(--muted)}
+  .check input{width:24px;height:24px;accent-color:var(--ok)}
+  .warn{border-left:4px solid var(--accent);padding-left:12px}
+  footer{color:var(--muted);font-size:14px;margin-top:28px}
+</style>
+</head>
+<body>
+<header>
+  <h1>Get Lahn on your iPhone</h1>
+  <p class="lead">About 15 minutes, once. You need your iPhone, its cable, a computer (Windows or Mac) and your Apple ID.</p>
+  <div class="where"><span class="pill">Steps 1–2 on the computer</span><span class="pill">Steps 3–8 on the iPhone</span></div>
+</header>
+
+<ol class="steps">
+  <li class="step" data-step="pc1">
+    <span class="tag">On the computer</span>
+    <h2>Install the helper</h2>
+    <p><b>Windows:</b> first install <a href="https://www.apple.com/itunes/download/win64">iTunes</a> (it lets the PC see your iPhone).</p>
+    <p>Then download both of these:</p>
+    <a class="btn secondary" href="https://github.com/nab138/iloader/releases/latest">1. Download iloader (and open it)</a>
+    <a class="btn secondary" href="SideStore-Lahn.ipa">2. Download SideStore for Lahn</a>
+    <label class="check"><input type="checkbox"> Done</label>
+  </li>
+
+  <li class="step" data-step="pc2">
+    <span class="tag">On the computer</span>
+    <h2>Put SideStore on your iPhone</h2>
+    <p>Plug in the iPhone and tap <b>Trust</b> on the phone if it asks. In iloader, sign in with your Apple ID.</p>
+    <p class="path">Click <span>Import IPA</span> → pick <b>SideStore-Lahn.ipa</b> (the file from step 1).</p>
+    <p class="path">Then click <span>Manage pairing files</span> → <b>SideStore</b> → <span>Place</span>.</p>
+    <p>When it says it is finished, unplug the phone.</p>
+    <label class="check"><input type="checkbox"> Done</label>
+  </li>
+
+  <li class="step" data-step="trust">
+    <span class="tag">On the iPhone · Settings</span>
+    <h2>Allow the app to open</h2>
+    <p class="path">Settings → <span>General</span> → <span>VPN &amp; Device Management</span> → your email → <span>Trust</span></p>
+    <p class="path">Settings → <span>Privacy &amp; Security</span> → <span>Developer Mode</span> (at the very bottom) → On → <span>Restart</span></p>
+    <p>After the restart, tap <b>Turn On</b> and type your passcode.</p>
+    <label class="check"><input type="checkbox"> Done</label>
+  </li>
+
+  <li class="step" data-step="wg">
+    <span class="tag">On the iPhone</span>
+    <h2>Add the connection</h2>
+    <p>This lets the phone renew Lahn by itself. It only talks to the phone itself; your internet does not go through it.</p>
+    <a class="btn" href="https://apps.apple.com/app/wireguard/id1441195209">1. Get WireGuard (free)</a>
+    <a class="btn" href="LahnConnect.mobileconfig">2. Add the Lahn connection</a>
+    <p>A box pops up in Safari: "…trying to download a configuration profile". Tap <b>Allow</b>, then <b>Close</b>.</p>
+    <p>Now leave Safari and open the <b>Settings</b> app. Right under your name at the top you'll see <b>Profile Downloaded</b>. Tap it.</p>
+    <p>Tap <b>Install</b> (top right) → type your passcode → <b>Install</b> (top right) → <b>Install</b> (bottom) → <b>Done</b>.</p>
+    <p>Can't see "Profile Downloaded"? Settings → <b>General</b> → <b>VPN &amp; Device Management</b> → <b>Lahn connection</b>.</p>
+    <p class="warn">It will say "Not Verified". That is normal for this file.</p>
+    <p>3. Open the <b>WireGuard</b> app once and switch <b>SideStore</b> on.</p>
+    <label class="check"><input type="checkbox"> Done</label>
+  </li>
+
+  <li class="step" data-step="signin">
+    <span class="tag">On the iPhone</span>
+    <h2>Open SideStore and sign in</h2>
+    <a class="btn" href="sidestore://">Open SideStore</a>
+    <p>Sign in with the <b>same Apple ID</b> you used on the computer.</p>
+    <label class="check"><input type="checkbox"> Done</label>
+  </li>
+
+  <li class="step" data-step="lahn">
+    <span class="tag">On the iPhone</span>
+    <h2>Install Lahn</h2>
+    <a class="btn" href="sidestore://source?url=https://jumhi.github.io/lahn-ios-dl/65ff111904e3381c326c67a6d844c5fc/source.json">Add Lahn to SideStore</a>
+    <p>Tap <b>Add</b>, then on Lahn tap <b>Free</b>.</p>
+    <p>If it asks about "App Extensions", choose <b>Keep App Extensions (Use Main Profile)</b>.</p>
+    <label class="check"><input type="checkbox"> Done</label>
+  </li>
+
+  <li class="step" data-step="renew">
+    <span class="tag">On the iPhone · once</span>
+    <h2>Let Lahn renew itself every day</h2>
+    <p>Free Apple IDs make apps stop after 7 days. These steps renew Lahn every night.</p>
+    <p class="path">a) In SideStore: <span>⚙️ Settings</span> → <span>Allow Siri To Refresh Apps…</span> → <span>Add to Siri</span>.</p>
+    <a class="btn" href="Lahn-Renew.shortcut">b) Get the "Lahn Renew" shortcut</a>
+    <p>When it asks, pick <b>SideStore</b> both times.</p>
+    <p class="path">c) Open Shortcuts → <span>Automation</span> → <span>+</span> → <span>Time of Day</span> → 4:00 AM, Daily → <span>Run Immediately</span> → Next → pick <b>Lahn Renew</b> → Done.</p>
+    <a class="btn secondary" href="shortcuts://">Open Shortcuts</a>
+    <p class="warn">Apple does not let apps make this automation for you, so step c is by hand.</p>
+    <label class="check"><input type="checkbox"> Done</label>
+  </li>
+
+  <li class="step" data-step="end">
+    <span class="tag">That's it</span>
+    <h2>Open Lahn and enjoy</h2>
+    <p>The connection turns itself on only while renewing, then off again. If Lahn ever won't open, run <b>Lahn Renew</b> in Shortcuts.</p>
+    <a class="btn" href="lahn://">Open Lahn</a>
+    <label class="check"><input type="checkbox"> Done</label>
+  </li>
+</ol>
+
+<footer>Lahn is not affiliated with Apple. SideStore and iloader are community projects.</footer>
+
+<script>
+  document.querySelectorAll('.step').forEach(function (step) {
+    var key = 'lahn-setup-' + step.dataset.step, box = step.querySelector('input');
+    box.checked = localStorage.getItem(key) === '1';
+    step.classList.toggle('done', box.checked);
+    box.addEventListener('change', function () {
+      localStorage.setItem(key, box.checked ? '1' : '0');
+      step.classList.toggle('done', box.checked);
+    });
+  });
+</script>
+</body>
+</html>
